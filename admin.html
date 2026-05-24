@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Admin Panel — Computer Shop</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+
+<body class="admin-body">
+
+    <!-- ─── Login Screen ────────────────────────────────────── -->
+    <div class="login-wrap" id="login-wrap">
+        <div class="login-card">
+            <h1>🔐 Admin Login</h1>
+            <p>Sign in to manage your shop</p>
+            <div class="login-error" id="login-error">Invalid email or password.</div>
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label for="login-email">Email</label>
+                    <input type="email" id="login-email" placeholder="admin@yourshop.com" required />
+                </div>
+                <div class="form-group">
+                    <label for="login-password">Password</label>
+                    <input type="password" id="login-password" placeholder="••••••••" required />
+                </div>
+                <button type="submit" class="btn-add" style="width:100%;padding:0.75rem;">
+                    Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ─── Dashboard ───────────────────────────────────────── -->
+    <div class="admin-dashboard" id="admin-dashboard">
+
+        <div class="admin-topbar">
+            <h2>🛠️ Admin Panel</h2>
+            <button class="btn-logout" id="btn-logout">Sign Out</button>
+        </div>
+
+        <div class="admin-content">
+            <div class="admin-actions">
+                <h3>All Products</h3>
+                <button class="btn-add" id="btn-add-product">+ Add Product</button>
+            </div>
+
+            <div class="table-wrap">
+                <table class="admin-table" id="admin-table">
+                    <thead>
+                        <tr>
+                            <th>Image</th>
+                            <th>Name</th>
+                            <th>Category</th>
+                            <th>Price</th>
+                            <th>Stock</th>
+                            <th>Available</th>
+                            <th>Featured</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-table-body">
+                        <tr>
+                            <td colspan="8" style="text-align:center;padding:2rem;color:var(--grey-text);">Loading
+                                products...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- ─── Add / Edit Product Modal ────────────────────────── -->
+    <div class="modal-overlay product-form-modal" id="product-modal">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h2 id="product-modal-title">Add Product</h2>
+                <button class="modal-close" data-close-modal="product-modal">✕</button>
+            </div>
+            <div class="modal-body">
+                <form class="product-form" id="product-form">
+
+                    <input type="hidden" id="edit-product-id" />
+
+                    <div class="form-group">
+                        <label for="field-name">Product Name</label>
+                        <input type="text" id="field-name" placeholder="Dell XPS 15" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="field-price">Price (₹)</label>
+                        <input type="number" id="field-price" placeholder="89999" min="0" required />
+                    </div>
+
+                    <div class="form-group">
+                        <label for="field-category">Category</label>
+                        <select id="field-category" required>
+                            <option value="">Select category</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="field-stock">Stock Count</label>
+                        <input type="number" id="field-stock" placeholder="5" min="0" required />
+                    </div>
+
+                    <div class="form-group full">
+                        <label for="field-description">Description</label>
+                        <textarea id="field-description" placeholder="Intel i7, 16GB RAM, 512GB SSD..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="field-available" checked />
+                            &nbsp;Available for sale
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="field-featured" />
+                            &nbsp;Featured on homepage
+                        </label>
+                    </div>
+
+                    <!-- Image Upload -->
+                    <div class="form-group full">
+                        <label>Product Images</label>
+                        <div class="image-upload-area" id="image-upload-area">
+                            <input type="file" id="image-file-input" accept="image/*" multiple />
+                            <div onclick="document.getElementById('image-file-input').click()">
+                                <p style="font-size:2rem;">📷</p>
+                                <p>Click to upload images</p>
+                                <p style="font-size:0.75rem;margin-top:0.25rem;">JPG, PNG, WEBP — multiple allowed</p>
+                            </div>
+                        </div>
+                        <div class="image-preview-grid" id="image-preview-grid"></div>
+                    </div>
+
+                    <div class="form-group full" style="margin-top:0.5rem;">
+                        <button type="submit" class="btn-add" style="width:100%;padding:0.8rem;font-size:1rem;">
+                            Save Product
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script type="module" src="js/admin.js"></script>
+
+</body>
+
+</html>
